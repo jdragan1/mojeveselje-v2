@@ -1,0 +1,50 @@
+name: Napravi Android aplikaciju (APK)
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Adresa sajta (https://...)"
+        required: true
+        default: "https://"
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/apk.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.7" }
+
+      - name: Izgradi APK
+        working-directory: android
+        env:
+          # Za automatsku izgradnju: Settings > Variables > Actions > APP_URL
+          APP_URL: ${{ inputs.url || vars.APP_URL }}
+        run: gradle assembleDebug --no-daemon "-PappUrl=$APP_URL" "-PbuildNo=${{ github.run_number }}"
+
+      - name: Preimenuj
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk MojeVeselje.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MojeVeselje-apk
+          path: MojeVeselje.apk
+
+      - name: Objavi za direktno preuzimanje (Releases)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "apk-${{ github.run_number }}" MojeVeselje.apk \
+            --title "Moje Veselje #${{ github.run_number }}" \
+            --notes "Preuzmite MojeVeselje.apk na telefon i instalirajte."
