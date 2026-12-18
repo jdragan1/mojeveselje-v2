@@ -78,13 +78,13 @@ window.addEventListener('unhandledrejection', function(e){
 html{scroll-behavior:smooth;}
 body{
   font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;
-  --ink:#2A2118; --bg:#F3EAD9; --bg2:#FFFFFF; --bg2-rgb:255,255,255; --gold:#B5502F; --line:rgba(var(--ink-rgb),.13); --ink-rgb:42,33,24;
+  --ink:#2B1230; --bg:#FFF6F8; --bg2:#FFFFFF; --bg2-rgb:255,255,255; --gold:#B81E5B; --line:rgba(var(--ink-rgb),.13); --ink-rgb:43,18,48;
   --input-bg:#FFFFFF; --dyn-bg:#FBF6EC; --result-bg:#FFFFFF; --accent-text:#FBF6EA;
   --result-input-bg:#F3EAD9; --result-input-text:#7A3620;
   transition:background .3s ease,color .3s ease;
 }
 body[data-mode="dark"]{
-  --ink:#F5F1EB; --bg:#14131A; --bg2:#1D1B24; --bg2-rgb:29,27,36; --gold:#C9A24B; --line:rgba(245,241,235,.14); --ink-rgb:245,241,235;
+  --ink:#F5F1EB; --bg:#1A0D1F; --bg2:#27152E; --bg2-rgb:39,21,46; --gold:#F28DB2; --line:rgba(245,241,235,.14); --ink-rgb:245,241,235;
   --input-bg:#14131A; --dyn-bg:#14131A; --result-bg:#14131A; --accent-text:#14131A;
   --result-input-bg:#1D1B24; --result-input-text:#C9A24B;
 }
@@ -389,10 +389,10 @@ a{color:inherit;text-decoration:none;}
 /* ===== INVITATION VIEW ===== */
 #view-app{display:none;min-height:100vh;}
 #view-app.show{display:block;}
-#view-app[data-theme="vencanje"][data-style="1"]{--v-bg:#FBF3F0;--v-ink:#3B2B2F;--v-accent:#C9A24B;--v-accent2:#8E4B58;--v-deep:#6E3B4A;--v-card:#FFFDFB;--v-display:'Cormorant Garamond',serif;--v-body:'Jost',sans-serif;}
-#view-app[data-theme="vencanje"][data-style="2"]{--v-bg:#F7F5EF;--v-ink:#2E332B;--v-accent:#9CAA8C;--v-accent2:#B08968;--v-deep:#4A5240;--v-card:#FFFFFF;--v-display:'Cormorant Garamond',serif;--v-body:'Jost',sans-serif;}
-#view-app[data-theme="vencanje"][data-style="3"]{--v-bg:#1B1523;--v-ink:#F1EAF2;--v-accent:#C9A24B;--v-accent2:#A66B8E;--v-deep:#0F0A14;--v-card:#241C2E;--v-display:'Cormorant Garamond',serif;--v-body:'Jost',sans-serif;}
-#view-app[data-theme="vencanje"][data-style="4"]{--v-bg:#FBEEE6;--v-ink:#3D2B24;--v-accent:#D97D54;--v-accent2:#7A9E7E;--v-deep:#8C4A2F;--v-card:#FFFFFF;--v-display:'Fraunces',serif;--v-body:'Inter',sans-serif;}
+#view-app[data-theme="vencanje"][data-style="1"]{--v-bg:#FFF5F7;--v-ink:#3A1230;--v-accent:#D9A441;--v-accent2:#B81E5B;--v-deep:#5B1140;--v-card:#FFFDFB;--v-display:'Cormorant Garamond',serif;--v-body:'Jost',sans-serif;}
+#view-app[data-theme="vencanje"][data-style="2"]{--v-bg:#F5F8F2;--v-ink:#1F3328;--v-accent:#C8A15A;--v-accent2:#4F7A5C;--v-deep:#1F4032;--v-card:#FFFFFF;--v-display:'Cormorant Garamond',serif;--v-body:'Jost',sans-serif;}
+#view-app[data-theme="vencanje"][data-style="3"]{--v-bg:#170F24;--v-ink:#F6EEF8;--v-accent:#E7BE6A;--v-accent2:#C2699A;--v-deep:#0D0817;--v-card:#241C2E;--v-display:'Cormorant Garamond',serif;--v-body:'Jost',sans-serif;}
+#view-app[data-theme="vencanje"][data-style="4"]{--v-bg:#FFF3EC;--v-ink:#40201C;--v-accent:#F08A5D;--v-accent2:#A23B52;--v-deep:#7A2438;--v-card:#FFFFFF;--v-display:'Fraunces',serif;--v-body:'Inter',sans-serif;}
 
 #view-app[data-theme="krstenje"][data-style="1"]{--v-bg:#F3F7FA;--v-ink:#24343F;--v-accent:#8FB6C7;--v-accent2:#C7A85E;--v-deep:#3E5C6E;--v-card:#FFFFFF;--v-display:'Cormorant Garamond',serif;--v-body:'Jost',sans-serif;}
 #view-app[data-theme="krstenje"][data-style="2"]{--v-bg:#FCF3F5;--v-ink:#3A2A30;--v-accent:#E8A9BB;--v-accent2:#C9A24B;--v-deep:#7A3E52;--v-card:#FFFFFF;--v-display:'Cormorant Garamond',serif;--v-body:'Jost',sans-serif;}
@@ -778,6 +778,35 @@ table.dash-table tr:nth-child(even){background:rgba(0,0,0,.02);}
 .activate-row button{background:#fff;color:var(--v-accent2,#B5502F);font-weight:700;padding:12px 20px;border-radius:2px;font-size:13px;}
 .activate-note{margin-top:10px;font-size:12.5px;}
 </style>
+<style id="redizajn">
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;700&display=swap');
+.atelje{font-family:'Manrope',sans-serif;}
+.atelje h1,.atelje h2,.atelje h3,.atelje h4{font-family:'Playfair Display',serif;letter-spacing:-.01em;}
+.atelje .hero h1{font-size:clamp(38px,8vw,76px);line-height:1.08;}
+.atelje .hero{background:radial-gradient(90% 70% at 50% 0,rgba(236,72,137,.18),transparent 70%);}
+.atelje .btn{border-radius:999px;min-height:46px;font-weight:700;transition:transform .15s,box-shadow .15s;}
+.atelje .btn-gold{background:linear-gradient(120deg,#B81E5B,#7B2A8C);color:#fff;border-color:transparent;box-shadow:0 12px 26px -12px rgba(184,30,91,.7);}
+.atelje .btn-gold:hover{color:#fff;transform:translateY(-2px);}
+.atelje .btn-ghost{border-width:1.5px;}
+.atelje .feature-card,.atelje .price-card,.atelje .faq-item{border-radius:20px;}
+.atelje .form-card,.atelje .result-box{border-radius:28px;box-shadow:0 30px 60px -40px rgba(91,17,64,.45);}
+.atelje .tpl-card,.atelje .tm-card-wrap{border-radius:22px;overflow:hidden;}
+.atelje .field input,.atelje .field select,.atelje .field textarea{border-radius:14px;padding:13px 15px;font-size:16px;}
+.atelje .upload-box,.atelje .dyn-item{border-radius:18px;}
+.atelje :focus-visible,#view-app :focus-visible{outline:3px solid #E0558C;outline-offset:2px;}
+#view-app .v-hero{padding-bottom:64px;border-radius:0 0 44px 44px;}
+#view-app button,#view-app .btn{border-radius:999px;}
+#view-app input,#view-app select,#view-app textarea{border-radius:14px;font-size:16px;}
+@media(prefers-reduced-motion:reduce){.atelje *,#view-app *{animation:none!important;transition:none!important;}}
+
+.atelje .lux-card{width:min(78vw,340px);aspect-ratio:5/7;margin:36px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;color:#F8EFD9;border-radius:999px 999px 20px 20px;background:radial-gradient(circle at 50% 20%,#5B1140,#1B0614);border:1px solid #E2BC6A;outline:1px solid #E2BC6A;outline-offset:-12px;box-shadow:0 50px 80px -40px rgba(60,5,40,.8);}
+.atelje .lux-card b{font:italic 500 46px/1.15 'Playfair Display',serif;display:flex;flex-direction:column;}
+.atelje .lux-card i{color:#E2BC6A;font-size:30px;}
+.atelje .lux-card small,.atelje .lux-card span{font-size:14px;color:#E2BC6A;}
+.atelje .section{padding-top:88px;padding-bottom:88px;}
+.atelje .tm-card-wrap,.atelje .feature-card{box-shadow:0 24px 50px -36px rgba(91,17,64,.55);}
+.atelje .atelje-nav{backdrop-filter:blur(16px);}
+</style>
 </head>
 <body>
 
@@ -983,7 +1012,7 @@ table.dash-table tr:nth-child(even){background:rgba(0,0,0,.02);}
       </div>
       <div class="trust-triplet">Bez registracije · plaćaš tek na kraju · gotova za 5 minuta</div>
     </div>
-    <div class="seal-wrap"><div class="seal"><div class="seal-inner"><strong>Pozvani ste</strong>na svaku svečanost</div></div></div>
+    <div class="lux-card" aria-hidden="true"><small>Sa radošću vas pozivamo</small><b id="luxNames"><em>Ana</em><i>&amp;</i><em>Marko</em></b><span id="luxDate">12. jun 2027.</span></div>
   </header>
 
   <section class="section" style="padding-top:0;">
@@ -1922,6 +1951,57 @@ const CUSTOM_THEMES = [
   }
   // Dodaj sledeću temu ispod ovog reda, po istom obrascu (ne zaboravi zarez iznad).
 ];
+/* PREMIUM KOLEKCIJA: id,tpl,naziv,pozadina,tekst,akcenat,akcenat2,duboka,kartica,font,okvir */
+[['kraljevsko-zlato','vencanje','Kraljevsko zlato','#0E0B08','#F8EFD9','#E2BC6A','#A8843F','#050403','#1B1610','Cinzel','dupli'],
+['bordo-barsun','vencanje','Bordo baršun','#3B0A18','#FBEAE4','#E9C08A','#C4657A','#22040C','#521424','Playfair Display','dupli'],
+['biserna-ruza','vencanje','Biserna ruža','#FFF6F5','#4A2030','#C08A5E','#C45C7A','#6E2A42','#FFFFFF','Great Vibes','luk'],
+['ponocni-safir','vencanje','Ponoćni safir','#08132E','#EEF2FF','#D9C27E','#7C93D6','#040A1B','#112049','Cormorant Garamond','luk'],
+['maslinova-basta','vencanje','Toskanska bašta','#F4F6EC','#27331F','#A8873C','#66804A','#2F4026','#FFFFFF','Cormorant Garamond','luk'],
+['lavanda-san','vencanje','Lavandin san','#F5F1FC','#2F2150','#B08A3E','#7C5CC4','#3B2A66','#FFFFFF','Great Vibes','dupli'],
+['andjeosko-nebo','krstenje','Anđeosko nebo','#F2F8FF','#1F3552','#C29B48','#6C9BD2','#2C4C74','#FFFFFF','Great Vibes','luk'],
+['puder-zlato','krstenje','Puder i zlato','#FFF5F4','#4C2733','#BF9345','#D9829B','#7A3A4E','#FFFFFF','Playfair Display','dupli'],
+['gala-noc','ostalo','Gala noć','#0C0A14','#F7F2FF','#F2C66D','#B65CFF','#05040A','#191427','Cinzel','dupli'],
+['zalazak','ostalo','Zlatni zalazak','#FFF4EC','#40182C','#D9772F','#C2386B','#6B1F45','#FFFFFF','Playfair Display','luk']
+].reverse().forEach(([id,tpl,label,bg,ink,a,a2,deep,card,font,frame])=>{
+  const s=`#view-app[data-theme="${tpl}"][data-style="${id}"]`;
+  CUSTOM_THEMES.unshift({id,tpl,label,badge:'PREMIUM',
+    swatch:`linear-gradient(135deg,${bg},${a},${deep})`,
+    fontLinks:[`https://fonts.googleapis.com/css2?family=${font.replace(/ /g,'+')}&family=Jost:wght@300;400;500&display=swap`],
+    css:`${s}{--v-bg:${bg};--v-ink:${ink};--v-accent:${a};--v-accent2:${a2};--v-deep:${deep};--v-card:${card};--v-display:'${font}',serif;--v-body:'Jost',sans-serif;}
+${s} .v-hero{position:relative;isolation:isolate;padding:88px 30px;background:radial-gradient(70% 50% at 50% 0,${a}40,transparent),radial-gradient(60% 40% at 100% 100%,${a2}33,transparent),${bg};}
+${s} .v-hero,${s} .v-hero *{color:${ink};}
+${s} .v-hero::before{content:'';position:absolute;inset:16px;z-index:-1;pointer-events:none;border:${frame==='dupli'?'4px double':'1px solid'} ${a};border-radius:${frame==='luk'?'999px 999px 18px 18px':'6px'};}
+${s} .v-hero h1{font-family:'${font}',serif;font-weight:400;line-height:1.2;text-shadow:0 2px 24px ${a}55;}`});
+});
+
+/* KOLEKCIJA 2: moderni stilovi (akvarel, art deko, minimal, botanika, zvijezde) */
+(()=>{const D={
+akvarel:a=>[`radial-gradient(40% 35% at 15% 20%,${a[0]}66,transparent 70%),radial-gradient(45% 40% at 90% 30%,${a[1]}55,transparent 70%),radial-gradient(50% 40% at 50% 100%,${a[0]}44,transparent 70%)`,'0 solid transparent'],
+deko:a=>[`repeating-conic-gradient(from 0deg at 50% 100%,${a[0]}22 0 4deg,transparent 4deg 12deg)`,`3px double ${a[0]}`],
+minimal:a=>['none',`1px solid ${a[0]}`],
+botanika:a=>[`radial-gradient(circle at 50% 46%,transparent 52%,${a[0]}33 53%,transparent 54%,transparent 60%,${a[1]}33 61%,transparent 62%)`,'0 solid transparent'],
+zvijezde:a=>[`radial-gradient(2px 2px at 20% 30%,${a[0]},transparent),radial-gradient(1.5px 1.5px at 70% 20%,${a[1]},transparent),radial-gradient(2px 2px at 85% 70%,${a[0]},transparent),radial-gradient(1.5px 1.5px at 35% 80%,${a[1]},transparent),radial-gradient(1px 1px at 55% 55%,#fff,transparent)`,`1px solid ${a[0]}88`]};
+[['akvarel-zora','vencanje','Akvarel zora','#FFFAF7','#3D2B3A','#D98BA3','#8FB8C9','#6B3B5C','#FFFFFF','Cormorant Garamond','akvarel'],
+['art-deko','vencanje','Art deko smaragd','#0B1F1C','#F3E6C4','#D4AF37','#2E7D6B','#04100E','#12302B','Cinzel','deko'],
+['minimal-editorial','vencanje','Editorijal minimal','#FAFAF8','#1A1A1A','#1A1A1A','#8A8A8A','#000000','#FFFFFF','Playfair Display','minimal'],
+['botanika','vencanje','Botanika','#EEF3EA','#1E3326','#5C8A5B','#B7A25A','#1E3326','#FFFFFF','Cormorant Garamond','botanika'],
+['zvezdani-sjaj','vencanje','Zvezdani sjaj','#0A0A1F','#F5F0FF','#C9B8FF','#7FD1FF','#040414','#16163A','Cormorant Garamond','zvijezde'],
+['koral-zalazak','ostalo','Koral i breskva','#FFF1EB','#3B1F2B','#FF6F61','#FFB27A','#7A2E3A','#FFFFFF','Playfair Display','akvarel'],
+['bebi-oblaci','krstenje','Bebi oblaci','#F3F9FF','#2C3E5C','#8FB8E8','#F5C6D6','#3A5B8C','#FFFFFF','Great Vibes','akvarel'],
+['party-konfete','ostalo','Party noć','#1C0F3A','#FFFFFF','#FFD23F','#FF4F9A','#0F0720','#2A1857','Cinzel','zvijezde']
+].reverse().forEach(([id,tpl,label,bg,ink,a,a2,deep,card,font,dec])=>{
+  const s=`#view-app[data-theme="${tpl}"][data-style="${id}"]`,[bgi,bd]=D[dec]([a,a2]);
+  CUSTOM_THEMES.unshift({id,tpl,label,badge:'NOVO',
+    swatch:`linear-gradient(135deg,${bg},${a},${a2})`,
+    fontLinks:[`https://fonts.googleapis.com/css2?family=${font.replace(/ /g,'+')}&family=Jost:wght@300;400;500&display=swap`],
+    css:`${s}{--v-bg:${bg};--v-ink:${ink};--v-accent:${a};--v-accent2:${a2};--v-deep:${deep};--v-card:${card};--v-display:'${font}',serif;--v-body:'Jost',sans-serif;}
+${s} .v-hero{position:relative;isolation:isolate;padding:96px 30px;background:${bg};}
+${s} .v-hero,${s} .v-hero *{color:${ink};}
+${s} .v-hero::after{content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;background:${bgi};}
+${s} .v-hero::before{content:'';position:absolute;inset:18px;z-index:-1;pointer-events:none;border:${bd};border-radius:${dec==='botanika'?'50% 50% 12px 12px':'4px'};}
+${s} .v-hero h1{font-family:'${font}',serif;font-weight:400;line-height:1.2;${dec==='minimal'?'text-transform:uppercase;letter-spacing:.22em;font-size:clamp(28px,6vw,52px);':''}}`});
+});})();
+
 
 /* ============================================================
    Ne menjaj ispod ove linije — ovo automatski učitava teme
@@ -4406,5 +4486,97 @@ document.getElementById('activateBtn').addEventListener('click', async ()=>{
   if(!handled){ document.getElementById('builder-app').style.display='block'; }
 })();
 </script>
+
+<script>
+/* Animirana koverta: guest otvara pozivnicu (kao Greenvelope/Paperless Post) */
+(()=>{const orig=window.renderInviteToDOM;if(typeof orig!=='function')return;
+window.renderInviteToDOM=function(invite,isHostView){
+  const r=orig.apply(this,arguments);
+  try{
+    if(isHostView||document.getElementById('envelope-intro'))return r;
+    const key='env-'+(invite&&invite.id||'x');if(sessionStorage.getItem(key))return r;
+    const view=document.getElementById('view-app'),cs=getComputedStyle(view);
+    const ac=cs.getPropertyValue('--v-accent').trim()||'#E2BC6A',bg=cs.getPropertyValue('--v-deep').trim()||'#1B0614';
+    const names=(invite.people||[]).map(p=>p&&p.name).filter(Boolean).slice(0,2).join(' & ')||'Pozivnica';
+    const e=document.createElement('div');e.id='envelope-intro';
+    e.style.cssText=`--ac:${ac};--bg:${bg}`;
+    e.innerHTML=`<div class="env"><div class="env-card"><small>Pozvani ste</small><b></b></div><div class="env-flap"></div><div class="env-front"></div><div class="env-seal">♥</div></div><p>Dodirnite da otvorite</p>`;
+    e.querySelector('b').textContent=names;
+    e.onclick=()=>{if(e.classList.contains('open'))return;e.classList.add('open');setTimeout(()=>{e.classList.add('gone');setTimeout(()=>e.remove(),700)},1900)};
+    document.body.appendChild(e);try{sessionStorage.setItem(key,1)}catch(_){}
+  }catch(_){}
+  return r;};})();
+</script>
+<style>
+#envelope-intro{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--bg) 70%,#fff),var(--bg));transition:opacity .7s;cursor:pointer}
+#envelope-intro.gone{opacity:0;pointer-events:none}
+#envelope-intro p{color:var(--ac);font:500 14px/1 Jost,sans-serif;letter-spacing:.25em;text-transform:uppercase;animation:envp 1.6s infinite}
+@keyframes envp{50%{opacity:.35}}
+.env{position:relative;width:min(80vw,340px);aspect-ratio:3/2;perspective:900px}
+.env>*{position:absolute;left:0;right:0}
+.env-front{bottom:0;height:100%;background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 35%,var(--bg)),var(--bg));clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:6px;z-index:3;box-shadow:0 30px 60px -20px #000a}
+.env-flap{top:0;height:55%;background:color-mix(in srgb,var(--ac) 45%,var(--bg));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s .1s,z-index 0s .5s;z-index:4}
+.env-seal{top:55%;left:50%;right:auto;width:46px;height:46px;margin:-23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7,var(--ac));display:grid;place-items:center;color:var(--bg);font-size:20px;z-index:5;transition:opacity .4s}
+.env-card{top:6%;height:88%;background:#FFFDF8;color:#2B1230;border:1px solid var(--ac);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;z-index:1;transition:transform 1s .7s;padding:10px}
+.env-card small{letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:#8a6a2a}
+.env-card b{font:italic 500 28px/1.2 'Playfair Display',serif}
+.open .env-flap{transform:rotateX(180deg);z-index:0}
+.open .env-seal{opacity:0}
+.open .env-card{transform:translateY(-62%) scale(1.12);z-index:6}
+@media(prefers-reduced-motion:reduce){.env-card,.env-flap{transition-duration:.01s}}
+</style>
+
+<script>
+/* Dodaj u kalendar + plutajuce dugme za potvrdu dolaska */
+(()=>{const prev=window.renderInviteToDOM;if(typeof prev!=='function')return;
+const pad=n=>String(n).padStart(2,'0'),fmt=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
+window.renderInviteToDOM=function(invite,isHostView){
+  const r=prev.apply(this,arguments);
+  try{
+    const cards=[...document.querySelectorAll('#v_events .v-event-card')];
+    cards.forEach((c,i)=>{
+      const ev=(invite.events||[])[i];if(!ev||!invite.date||c.querySelector('.cal-row'))return;
+      const m=String(ev.time||invite.time||'').match(/(\d{1,2})[:.](\d{2})/);
+      const st=new Date(invite.date+'T'+(m?pad(m[1])+':'+m[2]:'12:00')+':00');if(isNaN(st))return;
+      const en=new Date(st.getTime()+3*3600e3),title=ev.name||'Pozivnica';
+      const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+fmt(st)+'/'+fmt(en)+'&location='+encodeURIComponent(ev.addr||'');
+      const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:'+fmt(st)+'\r\nDTEND:'+fmt(en)+'\r\nSUMMARY:'+title.replace(/[,;\n]/g,' ')+'\r\nLOCATION:'+String(ev.addr||'').replace(/[,;\n]/g,' ')+'\r\nEND:VEVENT\r\nEND:VCALENDAR';
+      const row=document.createElement('div');row.className='cal-row';
+      row.innerHTML='<a target="_blank" rel="noopener">＋ Google kalendar</a><a download="pozivnica.ics">＋ Apple / ostali</a>';
+      const [a,b]=row.children;a.href=g;b.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+      c.querySelector('.v-event-head').appendChild(row);
+    });
+    const old=document.getElementById('rsvp-fab');if(old)old.remove();
+    const sec=document.getElementById('sec_rsvp');
+    if(!isHostView&&sec&&sec.style.display!=='none'){
+      const f=document.createElement('button');f.id='rsvp-fab';f.type='button';f.textContent='Potvrdi dolazak';
+      f.onclick=()=>sec.scrollIntoView({behavior:'smooth'});
+      document.getElementById('view-app').appendChild(f);
+      new IntersectionObserver(es=>f.classList.toggle('hide',es[0].isIntersecting)).observe(sec);
+    }
+  }catch(_){}
+  return r;};})();
+</script>
+<style>
+.cal-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cal-row a{font:500 12.5px Jost,sans-serif;padding:8px 14px;border-radius:99px;border:1px solid var(--v-accent);color:var(--v-accent);text-decoration:none;transition:.2s}
+.cal-row a:hover{background:var(--v-accent);color:var(--v-bg)}
+#rsvp-fab{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;padding:15px 34px;border:0;border-radius:99px;font:600 15px Jost,sans-serif;letter-spacing:.04em;color:var(--v-bg);background:linear-gradient(120deg,var(--v-accent),var(--v-accent2));box-shadow:0 14px 34px -10px rgba(0,0,0,.55);cursor:pointer;transition:opacity .3s,transform .3s;animation:fabIn .8s 2s both}
+#rsvp-fab.hide{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+@keyframes fabIn{from{opacity:0;transform:translate(-50%,30px)}}
+#view-app .v-section h2::after{content:'';display:block;width:56px;height:2px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--v-accent),transparent)}
+#view-app .v-gallery img{border-radius:6px;transition:transform .5s,box-shadow .5s}
+#view-app .v-gallery img:hover{transform:scale(1.03);box-shadow:0 24px 40px -22px rgba(0,0,0,.55)}
+#view-app #v_count>*{backdrop-filter:blur(10px);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px}
+</style>
+
+<script>
+/* Primjeri imena na naslovnoj pozivnici se smjenjuju */
+(()=>{const P=[['Ana','Marko','12. jun 2027.'],['Lana','Milan','19. jun 2027.'],['Bojana','Boris','3. jul 2027.'],['Jovana','Nikola','28. avgust 2027.'],['Teodora','Luka','11. septembar 2027.'],['Marija','Stefan','25. septembar 2027.']];
+const n=document.getElementById('luxNames'),d=document.getElementById('luxDate');if(!n||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+let i=0;n.style.transition=d.style.transition='opacity .6s';
+setInterval(()=>{n.style.opacity=d.style.opacity=0;setTimeout(()=>{i=(i+1)%P.length;const[x,y,z]=P[i];n.children[0].textContent=x;n.children[2].textContent=y;d.textContent=z;n.style.opacity=d.style.opacity=1},650)},4200);})();
+</script>
+<style>.atelje .lux-card b em{font-style:italic}</style>
 </body>
 </html>
