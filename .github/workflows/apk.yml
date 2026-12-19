@@ -1,19 +1,34 @@
-name: Napravi Android aplikaciju (APK)
+name: Moje Veselje (APK + primena ZIP-a)
 
-# Ovaj jedan fajl je dovoljan: sam pravi ceo Android projekat i gradi APK.
+# JEDAN fajl za sve:
+#  1) Otpremite ZIP u glavni folder repozitorijuma -> sam se raspakuje preko postojecih
+#     fajlova, ZIP se obrise, Cloudflare objavi sajt.
+#  2) Actions > Run workflow > akcija "apk" + adresa sajta -> pravi Android aplikaciju (APK).
 on:
+  push:
+    branches: [main]
+    paths: ["*.zip"]
   workflow_dispatch:
     inputs:
+      akcija:
+        description: "Sta zelite"
+        type: choice
+        options: [apk, primeni-zip]
+        default: apk
       url:
-        description: "Adresa sajta (https://...)"
-        required: true
-        default: "https://"
+        description: "Za APK: adresa sajta (https://...)"
+        required: false
+        default: "https://mojeveselje-v2.dobrodosli.workers.dev"
+      zip:
+        description: "Za primeni-zip: ime ZIP fajla (prazno = nista)"
+        required: false
 
 permissions:
   contents: write
 
 jobs:
   build:
+    if: github.event_name == 'workflow_dispatch' && inputs.akcija == 'apk'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/setup-java@v4
@@ -27,6 +42,7 @@ jobs:
           mkdir -p apkbuild/app
           cat > apkbuild/app/build.gradle <<'MV_EOF'
           plugins { id 'com.android.application' }
+          def buildNo = ((project.findProperty('buildNo') ?: '1').toString().isInteger()) ? project.findProperty('buildNo').toString().toInteger() : 1
           def appUrl = (project.findProperty('appUrl') ?: '').toString().trim()
           if (!(appUrl ==~ /https:\/\/[^\s"\\]+/)) throw new GradleException('Upisite adresu koja pocinje sa https://')
           android {
@@ -36,7 +52,7 @@ jobs:
                   applicationId 'rs.mojeveselje.app'
                   minSdk 24
                   targetSdk 34
-                  versionCode (project.findProperty('buildNo') ?: '1').toString().toInteger()
+                  versionCode buildNo
                   versionName '1.0'
                   buildConfigField 'String', 'APP_URL', "\"${appUrl}\""
               }
@@ -170,7 +186,15 @@ jobs:
         working-directory: apkbuild
         env:
           APP_URL: ${{ inputs.url }}
-        run: gradle assembleDebug --no-daemon "-PappUrl=$APP_URL" "-PbuildNo=${{ github.run_number }}"
+          RUN_NO: ${{ github.run_number }}
+        run: |
+          set +e
+          gradle assembleDebug --no-daemon --console=plain "-PappUrl=$APP_URL" "-PbuildNo=$RUN_NO" 2>&1 | tee build.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            { echo "### Greska u gradnji (posaljite ovo programeru)"; echo '```'; grep -E "What went wrong|error:|Execution failed|FAILED|^e: |wrong" -A4 build.log | head -60; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit $code
 
       - name: Preimenuj
         run: cp apkbuild/app/build/outputs/apk/debug/app-debug.apk MojeVeselje.apk
@@ -188,3 +212,44 @@ jobs:
           gh release create "apk-${{ github.run_number }}" MojeVeselje.apk \
             --title "Moje Veselje #${{ github.run_number }}" \
             --notes "Preuzmite MojeVeselje.apk na telefon i instalirajte."
+
+  apply:
+    if: github.event_name == 'push' || inputs.akcija == 'primeni-zip'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Raspakuj i zameni
+        env:
+          INPUT_ZIP: ${{ inputs.zip }}
+        run: |
+          set -e
+          if [ -n "$INPUT_ZIP" ]; then
+            printf '%s\n' "$INPUT_ZIP" > /tmp/zips.txt
+          else
+            git diff --name-only --diff-filter=A HEAD^ HEAD -- '*.zip' > /tmp/zips.txt || true
+          fi
+          if [ ! -s /tmp/zips.txt ]; then echo "Nema novog ZIP fajla."; exit 0; fi
+          while IFS= read -r z; do
+            [ -f "$z" ] || { echo "Ne postoji: $z"; continue; }
+            echo "Primenjujem: $z"
+            rm -rf /tmp/x && mkdir /tmp/x
+            unzip -q -o "$z" -d /tmp/x
+            src=/tmp/x
+            # ako je sve u jednom folderu unutar ZIP-a, uzmi njegov sadrzaj
+            if [ "$(ls -A /tmp/x | wc -l)" = "1" ] && [ -d "/tmp/x/$(ls -A /tmp/x)" ]; then src="/tmp/x/$(ls -A /tmp/x)"; fi
+            # .github se ne dira (GitHub ne dozvoljava izmenu tokova), wrangler.jsonc ostaje vas, ZIP-ovi se preskacu
+            rsync -a --exclude='.git/' --exclude='.github/' --exclude='wrangler.jsonc' --exclude='*.zip' "$src"/ ./
+            git rm -q -f "$z"
+          done < /tmp/zips.txt
+
+      - name: Sacuvaj izmene
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nema izmena."; exit 0; fi
+          git commit -q -m "Primenjen ZIP: novi fajlovi"
+          git push
