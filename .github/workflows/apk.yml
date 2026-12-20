@@ -3,25 +3,27 @@ name: Moje Veselje (APK + primena ZIP-a)
 # JEDAN fajl za sve:
 #  1) Otpremite ZIP u glavni folder repozitorijuma -> sam se raspakuje preko postojecih
 #     fajlova, ZIP se obrise, Cloudflare objavi sajt.
-#  2) Actions > Run workflow > akcija "apk" + adresa sajta -> pravi Android aplikaciju (APK).
+#  2) Svaka izmena public/, worker.js ili ZIP-a se sama objavi na Cloudflare (treba 2 tajne, vidi UPUTSTVO).
+#  3) Actions > Run workflow > akcija "apk" + adresa sajta -> pravi Android aplikaciju (APK).
 on:
   push:
     branches: [main]
-    paths: ["*.zip"]
+    paths: ["*.zip", "public/**", "worker.js", "wrangler.jsonc"]
   workflow_dispatch:
     inputs:
       akcija:
         description: "Sta zelite"
         type: choice
-        options: [apk, primeni-zip]
+        options: [apk, primeni-zip, objavi]
         default: apk
       url:
         description: "Za APK: adresa sajta (https://...)"
         required: false
         default: "https://mojeveselje-v2.dobrodosli.workers.dev"
       zip:
-        description: "Za primeni-zip: ime ZIP fajla (prazno = nista)"
+        description: "Za primeni-zip: ime ZIP fajla"
         required: false
+        default: "MojeVeselje-KOMPLET.zip"
 
 permissions:
   contents: write
@@ -253,3 +255,26 @@ jobs:
           if git diff --cached --quiet; then echo "Nema izmena."; exit 0; fi
           git commit -q -m "Primenjen ZIP: novi fajlovi"
           git push
+
+  objavi:
+    needs: [apply]
+    if: always() && needs.apply.result != 'failure' && (github.event_name == 'push' || inputs.akcija == 'objavi' || inputs.akcija == 'primeni-zip')
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || 'ed020a855530d71881ec2d6a703221fd' }}
+    steps:
+      - name: Provera tajni
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "### Objava preskocena: nedostaje tajna CLOUDFLARE_API_TOKEN (Settings > Secrets and variables > Actions)." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || 'ed020a855530d71881ec2d6a703221fd' }}
+          command: deploy
